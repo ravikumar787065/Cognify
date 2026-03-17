@@ -1,0 +1,1367 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>
+        <%= title %>
+    </title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        /* Navigation */
+        
+        .nav-container {
+            background: white;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .nav-tabs {
+            display: flex;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .nav-tabs li {
+            flex: 1;
+        }
+        
+        .nav-tabs a {
+            display: block;
+            padding: 15px 20px;
+            text-align: center;
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-tabs a:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        .nav-tabs a.active {
+            background: rgba(255, 255, 255, 0.3);
+            border-bottom: 3px solid white;
+        }
+        /* Content */
+        
+        .content {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            min-height: 500px;
+        }
+        
+        .page {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .page.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        /* Form Styles */
+        
+        .form-title {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #333;
+        }
+        
+        .form-title i {
+            color: #667eea;
+            margin-right: 10px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #555;
+        }
+        
+        label i {
+            color: #667eea;
+            margin-right: 8px;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        
+        .form-control.is-valid {
+            border-color: #28a745;
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3e%3cpath fill='%2328a745' d='M2.3 6.73L.6 4.53c-.4-1.04.46-1.4 1.1-.8l1.1 1.4 3.4-3.8c.6-.63 1.6-.27 1.2.7l-4 4.6c-.43.5-.8.4-1.1.1z'/%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right calc(.375em + .1875rem) center;
+            background-size: calc(.75em + .375rem) calc(.75em + .375rem);
+            padding-right: calc(1.5em + .75rem);
+        }
+        
+        .form-control.is-invalid {
+            border-color: #dc3545;
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' width='12' height='12' fill='none' stroke='%23dc3545'%3e%3ccircle cx='6' cy='6' r='4.5'/%3e%3cpath stroke-linejoin='round' d='M5.8 3.6h.4L6 6.5z'/%3e%3ccircle cx='6' cy='8.2' r='.6' fill='%23dc3545' stroke='none'/%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right calc(.375em + .1875rem) center;
+            background-size: calc(.75em + .375rem) calc(.75em + .375rem);
+            padding-right: calc(1.5em + .75rem);
+        }
+        
+        .invalid-feedback {
+            display: none;
+            color: #dc3545;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+        
+        .invalid-feedback.show {
+            display: block;
+        }
+        
+        select.form-control {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23343a40' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M2 5l6 6 6-6'/%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right .75rem center;
+            background-size: 16px 12px;
+        }
+        /* Password Strength Meter */
+        
+        .password-strength {
+            margin-top: 10px;
+        }
+        
+        .strength-bar {
+            height: 5px;
+            border-radius: 5px;
+            margin-bottom: 5px;
+            transition: all 0.3s ease;
+        }
+        
+        .strength-text {
+            font-size: 14px;
+            font-weight: 600;
+        }
+        
+        .strength-0 {
+            background: #e0e0e0;
+            width: 0%;
+        }
+        
+        .strength-1 {
+            background: #dc3545;
+            width: 25%;
+        }
+        
+        .strength-2 {
+            background: #ffc107;
+            width: 50%;
+        }
+        
+        .strength-3 {
+            background: #28a745;
+            width: 75%;
+        }
+        
+        .strength-4 {
+            background: #20c997;
+            width: 100%;
+        }
+        /* Password Requirements */
+        
+        .password-requirements {
+            list-style: none;
+            padding: 0;
+            margin: 10px 0 0;
+            font-size: 14px;
+        }
+        
+        .password-requirements li {
+            margin-bottom: 5px;
+            color: #666;
+        }
+        
+        .password-requirements li i {
+            margin-right: 8px;
+            font-size: 12px;
+        }
+        
+        .password-requirements li.valid i {
+            color: #28a745;
+        }
+        
+        .password-requirements li.invalid i {
+            color: #dc3545;
+        }
+        /* Radio & Checkbox */
+        
+        .radio-group {
+            display: flex;
+            gap: 20px;
+            padding: 10px 0;
+        }
+        
+        .radio-group label {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: normal;
+            margin: 0;
+            cursor: pointer;
+        }
+        
+        .checkbox-group {
+            margin: 20px 0;
+        }
+        
+        .checkbox-group label {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: normal;
+            cursor: pointer;
+        }
+        /* Buttons */
+        
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            width: 100%;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn-primary:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+        
+        .btn-sm {
+            padding: 5px 10px;
+            font-size: 14px;
+        }
+        
+        .btn-danger {
+            background: #dc3545;
+            color: white;
+        }
+        
+        .btn-danger:hover {
+            background: #c82333;
+        }
+        /* Alert */
+        
+        .alert {
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .alert-danger {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        /* Table */
+        
+        .table-responsive {
+            overflow-x: auto;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px;
+            text-align: left;
+        }
+        
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        tr:hover {
+            background: #f8f9fa;
+        }
+        
+        .user-actions {
+            display: flex;
+            gap: 5px;
+        }
+        
+        .user-actions button {
+            padding: 5px 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .user-actions .view-btn {
+            background: #17a2b8;
+            color: white;
+        }
+        
+        .user-actions .delete-btn {
+            background: #dc3545;
+            color: white;
+        }
+        
+        .user-actions button:hover {
+            transform: scale(1.1);
+        }
+        /* Modal */
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+        }
+        
+        .modal.show {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 500px;
+            animation: slideIn 0.3s ease;
+        }
+        
+        @keyframes slideIn {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        
+        .modal-header {
+            padding: 15px 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 10px 10px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .modal-header h3 {
+            margin: 0;
+        }
+        
+        .close-modal {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+        }
+        
+        .modal-body {
+            padding: 20px;
+        }
+        
+        .modal-footer {
+            padding: 15px 20px;
+            border-top: 1px solid #e0e0e0;
+            text-align: right;
+        }
+        
+        .modal-footer button {
+            padding: 8px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        
+        .modal-footer .close-btn {
+            background: #6c757d;
+            color: white;
+        }
+        /* Responsive */
+        
+        @media (max-width: 768px) {
+            .nav-tabs {
+                flex-direction: column;
+            }
+            .radio-group {
+                flex-direction: column;
+                gap: 10px;
+            }
+            th,
+            td {
+                padding: 8px;
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <!-- Navigation -->
+        <div class="nav-container">
+            <ul class="nav-tabs">
+                <li><a href="#home" class="nav-link active" data-page="home"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="#form" class="nav-link" data-page="form"><i class="fas fa-pen"></i> Registration Form</a></li>
+                <li><a href="#users" class="nav-link" data-page="users"><i class="fas fa-users"></i> Users List <span class="user-count-badge">(<%= users.length %>)</span></a></li>
+                <li><a href="#about" class="nav-link" data-page="about"><i class="fas fa-info-circle"></i> About</a></li>
+            </ul>
+        </div>
+
+        <!-- Content -->
+        <div class="content">
+            <!-- Home Page -->
+            <div id="home" class="page active">
+                <div class="form-title">
+                    <i class="fas fa-shield-alt fa-3x"></i>
+                    <h1>Complex Form Validation</h1>
+                    <p class="text-muted">Task 4: Password strength, real-time validation, dynamic DOM updates</p>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="card">
+                            <i class="fas fa-check-circle fa-2x text-success"></i>
+                            <h3>Password Strength</h3>
+                            <p>Real-time password strength meter with visual feedback</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card">
+                            <i class="fas fa-sync fa-2x text-primary"></i>
+                            <h3>Dynamic DOM</h3>
+                            <p>Content updates without page refresh</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card">
+                            <i class="fas fa-route fa-2x text-warning"></i>
+                            <h3>Client Routing</h3>
+                            <p>Smooth navigation between pages</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Form Page -->
+            <div id="form" class="page">
+                <div class="form-title">
+                    <i class="fas fa-user-plus"></i>
+                    <h2>Registration Form</h2>
+                    <p class="text-muted">All fields marked with * are required</p>
+                </div>
+
+                <form id="registrationForm">
+                    <!-- Name -->
+                    <div class="form-group">
+                        <label><i class="fas fa-user"></i> Full Name *</label>
+                        <input type="text" class="form-control" id="name" placeholder="Enter your full name">
+                        <div class="invalid-feedback" id="nameError"></div>
+                    </div>
+
+                    <!-- Email -->
+                    <div class="form-group">
+                        <label><i class="fas fa-envelope"></i> Email Address *</label>
+                        <input type="email" class="form-control" id="email" placeholder="name@example.com">
+                        <div class="invalid-feedback" id="emailError"></div>
+                    </div>
+
+                    <!-- Phone -->
+                    <div class="form-group">
+                        <label><i class="fas fa-phone"></i> Phone Number *</label>
+                        <input type="tel" class="form-control" id="phone" placeholder="9876543210" maxlength="10">
+                        <div class="invalid-feedback" id="phoneError"></div>
+                    </div>
+
+                    <!-- Password -->
+                    <div class="form-group">
+                        <label><i class="fas fa-lock"></i> Password *</label>
+                        <input type="password" class="form-control" id="password" placeholder="Create a strong password">
+
+                        <!-- Password Strength Meter -->
+                        <div class="password-strength">
+                            <div class="strength-bar" id="strengthBar"></div>
+                            <span class="strength-text" id="strengthText">Enter password</span>
+                        </div>
+
+                        <!-- Password Requirements -->
+                        <ul class="password-requirements" id="passwordRequirements">
+                            <li id="req-length"><i class="fas fa-times-circle"></i> At least 8 characters</li>
+                            <li id="req-uppercase"><i class="fas fa-times-circle"></i> One uppercase letter</li>
+                            <li id="req-lowercase"><i class="fas fa-times-circle"></i> One lowercase letter</li>
+                            <li id="req-number"><i class="fas fa-times-circle"></i> One number</li>
+                            <li id="req-special"><i class="fas fa-times-circle"></i> One special character (@$!%*?&)</li>
+                        </ul>
+
+                        <div class="invalid-feedback" id="passwordError"></div>
+                    </div>
+
+                    <!-- Confirm Password -->
+                    <div class="form-group">
+                        <label><i class="fas fa-lock"></i> Confirm Password *</label>
+                        <input type="password" class="form-control" id="confirmPassword" placeholder="Re-enter password">
+                        <div class="invalid-feedback" id="confirmError"></div>
+                    </div>
+
+                    <!-- Age -->
+                    <div class="form-group">
+                        <label><i class="fas fa-calendar"></i> Age *</label>
+                        <input type="number" class="form-control" id="age" placeholder="18-100" min="18" max="100">
+                        <div class="invalid-feedback" id="ageError"></div>
+                    </div>
+
+                    <!-- Gender -->
+                    <div class="form-group">
+                        <label><i class="fas fa-venus-mars"></i> Gender *</label>
+                        <div class="radio-group">
+                            <label>
+                                <input type="radio" name="gender" value="male"> Male
+                            </label>
+                            <label>
+                                <input type="radio" name="gender" value="female"> Female
+                            </label>
+                            <label>
+                                <input type="radio" name="gender" value="other"> Other
+                            </label>
+                        </div>
+                        <div class="invalid-feedback" id="genderError"></div>
+                    </div>
+
+                    <!-- Country -->
+                    <div class="form-group">
+                        <label><i class="fas fa-globe"></i> Country *</label>
+                        <select class="form-control" id="country">
+                            <option value="">Select your country</option>
+                            <option value="India">India</option>
+                            <option value="USA">United States</option>
+                            <option value="UK">United Kingdom</option>
+                            <option value="Canada">Canada</option>
+                            <option value="Australia">Australia</option>
+                        </select>
+                        <div class="invalid-feedback" id="countryError"></div>
+                    </div>
+
+                    <!-- Terms -->
+                    <div class="checkbox-group">
+                        <label>
+                            <input type="checkbox" id="terms"> I agree to the <a href="#" id="showTerms">Terms and Conditions</a> *
+                        </label>
+                        <div class="invalid-feedback" id="termsError"></div>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" class="btn btn-primary" id="submitBtn">
+                        <i class="fas fa-check-circle"></i> Register
+                    </button>
+
+                    <!-- Success Message -->
+                    <div id="successMessage" class="alert alert-success" style="display: none;"></div>
+                </form>
+            </div>
+
+            <!-- Users Page -->
+            <div id="users" class="page">
+                <div class="form-title">
+                    <i class="fas fa-users"></i>
+                    <h2>Registered Users</h2>
+                    <p class="text-muted">Total Users: <span id="userCount"><%= users.length %></span></p>
+                </div>
+
+                <div class="table-responsive">
+                    <table id="usersTable">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Age</th>
+                                <th>Gender</th>
+                                <th>Country</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="usersList">
+                            <% if (users.length === 0) { %>
+                                <tr>
+                                    <td colspan="8" style="text-align: center; padding: 40px;">
+                                        <i class="fas fa-users fa-3x text-muted"></i>
+                                        <p class="text-muted mt-2">No users registered yet</p>
+                                    </td>
+                                </tr>
+                                <% } else { %>
+                                    <% users.forEach(user => { %>
+                                        <tr id="user-<%= user.id %>">
+                                            <td>
+                                                <%= user.id %>
+                                            </td>
+                                            <td>
+                                                <%= user.name %>
+                                            </td>
+                                            <td>
+                                                <%= user.email %>
+                                            </td>
+                                            <td>
+                                                <%= user.phone %>
+                                            </td>
+                                            <td>
+                                                <%= user.age %>
+                                            </td>
+                                            <td>
+                                                <%= user.gender %>
+                                            </td>
+                                            <td>
+                                                <%= user.country %>
+                                            </td>
+                                            <td class="user-actions">
+                                                <button class="view-btn" onclick="viewUser(<%= user.id %>)">
+                                                <i class="fas fa-eye"></i>
+                                            </button>
+                                                <button class="delete-btn" onclick="deleteUser(<%= user.id %>)">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                            </td>
+                                        </tr>
+                                        <% }) %>
+                                            <% } %>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- About Page -->
+            <div id="about" class="page">
+                <div class="form-title">
+                    <i class="fas fa-info-circle"></i>
+                    <h2>About This Project</h2>
+                </div>
+
+                <div class="about-content">
+                    <h3>Task 4: Complex Form Validation</h3>
+                    <p>This project demonstrates advanced form validation techniques including:</p>
+
+                    <ul style="margin: 20px 0; padding-left: 20px;">
+                        <li><strong>Password Strength Meter:</strong> Real-time password strength evaluation with visual feedback</li>
+                        <li><strong>Complex Validation Rules:</strong> Name, email, phone, age, password with multiple criteria</li>
+                        <li><strong>Dynamic DOM Updates:</strong> Content changes without page refresh</li>
+                        <li><strong>Client-side Routing:</strong> Smooth navigation between pages using hash-based routing</li>
+                        <li><strong>RESTful API Integration:</strong> Create, read, and delete users</li>
+                    </ul>
+
+                    <h4>Validation Rules:</h4>
+                    <table class="table table-bordered">
+                        <tr>
+                            <th>Field</th>
+                            <th>Rules</th>
+                        </tr>
+                        <tr>
+                            <td>Name</td>
+                            <td>Required, min 2 characters, letters only</td>
+                        </tr>
+                        <tr>
+                            <td>Email</td>
+                            <td>Required, valid format (name@domain.com)</td>
+                        </tr>
+                        <tr>
+                            <td>Phone</td>
+                            <td>Required, exactly 10 digits</td>
+                        </tr>
+                        <tr>
+                            <td>Password</td>
+                            <td>Min 8 chars, uppercase, lowercase, number, special character</td>
+                        </tr>
+                        <tr>
+                            <td>Age</td>
+                            <td>Required, between 18-100</td>
+                        </tr>
+                        <tr>
+                            <td>Gender</td>
+                            <td>Required</td>
+                        </tr>
+                        <tr>
+                            <td>Country</td>
+                            <td>Required</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Terms Modal -->
+    <div id="termsModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-file-contract"></i> Terms and Conditions</h3>
+                <button class="close-modal" onclick="closeTermsModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <h4>1. Acceptance of Terms</h4>
+                <p>By registering, you agree to comply with these terms and conditions.</p>
+
+                <h4>2. Privacy Policy</h4>
+                <p>Your personal information will be handled according to our privacy policy.</p>
+
+                <h4>3. User Responsibilities</h4>
+                <p>You are responsible for maintaining the confidentiality of your account.</p>
+
+                <h4>4. Data Usage</h4>
+                <p>We may use your data to improve our services.</p>
+            </div>
+            <div class="modal-footer">
+                <button class="close-btn" onclick="closeTermsModal()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- User Detail Modal -->
+    <div id="userModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-user-circle"></i> User Details</h3>
+                <button class="close-modal" onclick="closeUserModal()">&times;</button>
+            </div>
+            <div class="modal-body" id="userDetails">
+                <!-- User details will be inserted here -->
+            </div>
+            <div class="modal-footer">
+                <button class="close-btn" onclick="closeUserModal()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // ========== CLIENT-SIDE ROUTING ==========
+        const pages = document.querySelectorAll('.page');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        function showPage(pageId) {
+            // Hide all pages
+            pages.forEach(page => {
+                page.classList.remove('active');
+            });
+
+            // Show selected page
+            document.getElementById(pageId).classList.add('active');
+
+            // Update active nav link
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.dataset.page === pageId) {
+                    link.classList.add('active');
+                }
+            });
+
+            // Update URL hash
+            window.location.hash = pageId;
+        }
+
+        // Handle navigation clicks
+        navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                showPage(link.dataset.page);
+            });
+        });
+
+        // Handle browser back/forward
+        window.addEventListener('hashchange', () => {
+            const hash = window.location.hash.substring(1) || 'home';
+            showPage(hash);
+        });
+
+        // Show initial page based on URL hash
+        const initialPage = window.location.hash.substring(1) || 'home';
+        showPage(initialPage);
+
+        // ========== FORM VALIDATION ==========
+        const form = document.getElementById('registrationForm');
+        const nameInput = document.getElementById('name');
+        const emailInput = document.getElementById('email');
+        const phoneInput = document.getElementById('phone');
+        const passwordInput = document.getElementById('password');
+        const confirmInput = document.getElementById('confirmPassword');
+        const ageInput = document.getElementById('age');
+        const genderInputs = document.querySelectorAll('input[name="gender"]');
+        const countryInput = document.getElementById('country');
+        const termsInput = document.getElementById('terms');
+        const submitBtn = document.getElementById('submitBtn');
+        const successMsg = document.getElementById('successMessage');
+
+        // Password strength elements
+        const strengthBar = document.getElementById('strengthBar');
+        const strengthText = document.getElementById('strengthText');
+        const reqLength = document.getElementById('req-length');
+        const reqUppercase = document.getElementById('req-uppercase');
+        const reqLowercase = document.getElementById('req-lowercase');
+        const reqNumber = document.getElementById('req-number');
+        const reqSpecial = document.getElementById('req-special');
+
+        // Real-time validation
+        nameInput.addEventListener('input', validateName);
+        emailInput.addEventListener('input', validateEmail);
+        phoneInput.addEventListener('input', validatePhone);
+        passwordInput.addEventListener('input', function() {
+            validatePassword();
+            validateConfirmPassword();
+        });
+        confirmInput.addEventListener('input', validateConfirmPassword);
+        ageInput.addEventListener('input', validateAge);
+        genderInputs.forEach(radio => {
+            radio.addEventListener('change', validateGender);
+        });
+        countryInput.addEventListener('change', validateCountry);
+        termsInput.addEventListener('change', validateTerms);
+
+        // Validation Functions
+        function validateName() {
+            const value = nameInput.value.trim();
+            const errorDiv = document.getElementById('nameError');
+
+            if (!value) {
+                setInvalid(nameInput, errorDiv, 'Name is required');
+                return false;
+            } else if (value.length < 2) {
+                setInvalid(nameInput, errorDiv, 'Name must be at least 2 characters');
+                return false;
+            } else if (!/^[a-zA-Z\s]+$/.test(value)) {
+                setInvalid(nameInput, errorDiv, 'Name can only contain letters and spaces');
+                return false;
+            } else {
+                setValid(nameInput, errorDiv);
+                return true;
+            }
+        }
+
+        function validateEmail() {
+            const value = emailInput.value.trim();
+            const errorDiv = document.getElementById('emailError');
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+            if (!value) {
+                setInvalid(emailInput, errorDiv, 'Email is required');
+                return false;
+            } else if (!emailRegex.test(value)) {
+                setInvalid(emailInput, errorDiv, 'Please enter a valid email address');
+                return false;
+            } else {
+                setValid(emailInput, errorDiv);
+                return true;
+            }
+        }
+
+        function validatePhone() {
+            const value = phoneInput.value.trim();
+            const errorDiv = document.getElementById('phoneError');
+
+            if (!value) {
+                setInvalid(phoneInput, errorDiv, 'Phone number is required');
+                return false;
+            } else if (!/^\d{10}$/.test(value)) {
+                setInvalid(phoneInput, errorDiv, 'Phone number must be exactly 10 digits');
+                return false;
+            } else {
+                setValid(phoneInput, errorDiv);
+                return true;
+            }
+        }
+
+        function validatePassword() {
+            const value = passwordInput.value;
+            const errorDiv = document.getElementById('passwordError');
+
+            // Check requirements
+            const hasLength = value.length >= 8;
+            const hasUppercase = /[A-Z]/.test(value);
+            const hasLowercase = /[a-z]/.test(value);
+            const hasNumber = /\d/.test(value);
+            const hasSpecial = /[@$!%*?&]/.test(value);
+
+            // Update requirement indicators
+            updateRequirement(reqLength, hasLength);
+            updateRequirement(reqUppercase, hasUppercase);
+            updateRequirement(reqLowercase, hasLowercase);
+            updateRequirement(reqNumber, hasNumber);
+            updateRequirement(reqSpecial, hasSpecial);
+
+            // Calculate strength
+            const requirements = [hasLength, hasUppercase, hasLowercase, hasNumber, hasSpecial];
+            const strength = requirements.filter(Boolean).length;
+
+            // Update strength meter
+            strengthBar.className = `strength-bar strength-${strength}`;
+
+            if (!value) {
+                strengthText.textContent = 'Enter password';
+                setInvalid(passwordInput, errorDiv, 'Password is required');
+                return false;
+            } else if (strength < 3) {
+                strengthText.textContent = 'Weak password';
+                setInvalid(passwordInput, errorDiv, 'Password is too weak');
+                return false;
+            } else if (strength < 5) {
+                strengthText.textContent = 'Medium password';
+                setInvalid(passwordInput, errorDiv, 'Password could be stronger');
+                return false;
+            } else {
+                strengthText.textContent = 'Strong password';
+                setValid(passwordInput, errorDiv);
+                return true;
+            }
+        }
+
+        function updateRequirement(element, isValid) {
+            const icon = element.querySelector('i');
+            if (isValid) {
+                icon.className = 'fas fa-check-circle';
+                element.classList.add('valid');
+                element.classList.remove('invalid');
+            } else {
+                icon.className = 'fas fa-times-circle';
+                element.classList.add('invalid');
+                element.classList.remove('valid');
+            }
+        }
+
+        function validateConfirmPassword() {
+            const value = confirmInput.value;
+            const errorDiv = document.getElementById('confirmError');
+
+            if (!value) {
+                setInvalid(confirmInput, errorDiv, 'Please confirm your password');
+                return false;
+            } else if (value !== passwordInput.value) {
+                setInvalid(confirmInput, errorDiv, 'Passwords do not match');
+                return false;
+            } else {
+                setValid(confirmInput, errorDiv);
+                return true;
+            }
+        }
+
+        function validateAge() {
+            const value = parseInt(ageInput.value);
+            const errorDiv = document.getElementById('ageError');
+
+            if (!ageInput.value) {
+                setInvalid(ageInput, errorDiv, 'Age is required');
+                return false;
+            } else if (isNaN(value) || value < 18 || value > 100) {
+                setInvalid(ageInput, errorDiv, 'Age must be between 18 and 100');
+                return false;
+            } else {
+                setValid(ageInput, errorDiv);
+                return true;
+            }
+        }
+
+        function validateGender() {
+            const checked = Array.from(genderInputs).some(radio => radio.checked);
+            const errorDiv = document.getElementById('genderError');
+
+            if (!checked) {
+                errorDiv.textContent = 'Please select your gender';
+                errorDiv.classList.add('show');
+                return false;
+            } else {
+                errorDiv.classList.remove('show');
+                return true;
+            }
+        }
+
+        function validateCountry() {
+            const value = countryInput.value;
+            const errorDiv = document.getElementById('countryError');
+
+            if (!value) {
+                setInvalid(countryInput, errorDiv, 'Please select your country');
+                return false;
+            } else {
+                setValid(countryInput, errorDiv);
+                return true;
+            }
+        }
+
+        function validateTerms() {
+            const errorDiv = document.getElementById('termsError');
+
+            if (!termsInput.checked) {
+                errorDiv.textContent = 'You must agree to the terms and conditions';
+                errorDiv.classList.add('show');
+                return false;
+            } else {
+                errorDiv.classList.remove('show');
+                return true;
+            }
+        }
+
+        function setInvalid(field, errorDiv, message) {
+            field.classList.add('is-invalid');
+            field.classList.remove('is-valid');
+            errorDiv.textContent = message;
+            errorDiv.classList.add('show');
+        }
+
+        function setValid(field, errorDiv) {
+            field.classList.add('is-valid');
+            field.classList.remove('is-invalid');
+            errorDiv.classList.remove('show');
+        }
+
+        // Form Submit
+        form.addEventListener('submit', async(e) => {
+            e.preventDefault();
+
+            // Validate all fields
+            const isValid = validateName() &
+                validateEmail() &
+                validatePhone() &
+                validatePassword() &
+                validateConfirmPassword() &
+                validateAge() &
+                validateGender() &
+                validateCountry() &
+                validateTerms();
+
+            if (!isValid) {
+                alert('Please fix all errors before submitting');
+                return;
+            }
+
+            // Get selected gender
+            let gender = '';
+            genderInputs.forEach(radio => {
+                if (radio.checked) gender = radio.value;
+            });
+
+            // Prepare data
+            const userData = {
+                name: nameInput.value.trim(),
+                email: emailInput.value.trim(),
+                phone: phoneInput.value.trim(),
+                password: passwordInput.value,
+                age: ageInput.value,
+                gender: gender,
+                country: countryInput.value
+            };
+
+            // Disable submit button
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Registering...';
+
+            try {
+                const response = await fetch('/api/users', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(userData)
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    // Show success message
+                    successMsg.style.display = 'block';
+                    successMsg.innerHTML = '<i class="fas fa-check-circle"></i> Registration successful!';
+
+                    // Reset form
+                    form.reset();
+
+                    // Remove validation classes
+                    document.querySelectorAll('.is-valid, .is-invalid').forEach(el => {
+                        el.classList.remove('is-valid', 'is-invalid');
+                    });
+
+                    // Reset password strength
+                    strengthBar.className = 'strength-bar strength-0';
+                    strengthText.textContent = 'Enter password';
+
+                    // Reset requirement indicators
+                    document.querySelectorAll('.password-requirements li').forEach(li => {
+                        const icon = li.querySelector('i');
+                        icon.className = 'fas fa-times-circle';
+                        li.classList.remove('valid', 'invalid');
+                    });
+
+                    // Update users list
+                    loadUsers();
+
+                    // Update user count badge
+                    updateUserCount();
+
+                    // Hide success message after 3 seconds
+                    setTimeout(() => {
+                        successMsg.style.display = 'none';
+                    }, 3000);
+                } else {
+                    alert('Errors:\n' + result.errors.join('\n'));
+                }
+            } catch (error) {
+                alert('Error submitting form. Please try again.');
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = '<i class="fas fa-check-circle"></i> Register';
+            }
+        });
+
+        // ========== USER FUNCTIONS ==========
+        async function loadUsers() {
+            try {
+                const response = await fetch('/api/users');
+                const users = await response.json();
+
+                const tbody = document.getElementById('usersList');
+
+                if (users.length === 0) {
+                    tbody.innerHTML = `
+                        <tr>
+                            <td colspan="8" style="text-align: center; padding: 40px;">
+                                <i class="fas fa-users fa-3x text-muted"></i>
+                                <p class="text-muted mt-2">No users registered yet</p>
+                            </td>
+                        </tr>
+                    `;
+                } else {
+                    tbody.innerHTML = users.map(user => `
+                        <tr id="user-${user.id}">
+                            <td>${user.id}</td>
+                            <td>${user.name}</td>
+                            <td>${user.email}</td>
+                            <td>${user.phone}</td>
+                            <td>${user.age}</td>
+                            <td>${user.gender}</td>
+                            <td>${user.country}</td>
+                            <td class="user-actions">
+                                <button class="view-btn" onclick="viewUser(${user.id})">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                                <button class="delete-btn" onclick="deleteUser(${user.id})">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </td>
+                        </tr>
+                    `).join('');
+                }
+            } catch (error) {
+                console.error('Error loading users:', error);
+            }
+        }
+
+        async function viewUser(id) {
+            try {
+                const response = await fetch(`/api/users/${id}`);
+                const user = await response.json();
+
+                const detailsDiv = document.getElementById('userDetails');
+                detailsDiv.innerHTML = `
+                    <div style="text-align: center; margin-bottom: 20px;">
+                        <i class="fas fa-user-circle fa-4x" style="color: #667eea;"></i>
+                        <h3>${user.name}</h3>
+                    </div>
+                    <table style="width: 100%;">
+                        <tr>
+                            <td><strong>Email:</strong></td>
+                            <td>${user.email}</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Phone:</strong></td>
+                            <td>${user.phone}</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Age:</strong></td>
+                            <td>${user.age}</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Gender:</strong></td>
+                            <td>${user.gender}</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Country:</strong></td>
+                            <td>${user.country}</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Registered:</strong></td>
+                            <td>${user.registeredAt}</td>
+                        </tr>
+                    </table>
+                `;
+
+                document.getElementById('userModal').classList.add('show');
+            } catch (error) {
+                alert('Error loading user details');
+            }
+        }
+
+        async function deleteUser(id) {
+            if (confirm('Are you sure you want to delete this user?')) {
+                try {
+                    await fetch(`/api/users/${id}`, {
+                        method: 'DELETE'
+                    });
+
+                    document.getElementById(`user-${id}`).remove();
+                    updateUserCount();
+
+                    // If no users left, show empty message
+                    const tbody = document.getElementById('usersList');
+                    if (tbody.children.length === 0) {
+                        tbody.innerHTML = `
+                            <tr>
+                                <td colspan="8" style="text-align: center; padding: 40px;">
+                                    <i class="fas fa-users fa-3x text-muted"></i>
+                                    <p class="text-muted mt-2">No users registered yet</p>
+                                </td>
+                            </tr>
+                        `;
+                    }
+                } catch (error) {
+                    alert('Error deleting user');
+                }
+            }
+        }
+
+        function updateUserCount() {
+            const count = document.querySelectorAll('#usersList tr').length;
+            document.getElementById('userCount').textContent = count;
+            document.querySelector('.user-count-badge').innerHTML = `(${count})`;
+        }
+
+        // ========== MODAL FUNCTIONS ==========
+        function showTermsModal() {
+            document.getElementById('termsModal').classList.add('show');
+        }
+
+        function closeTermsModal() {
+            document.getElementById('termsModal').classList.remove('show');
+        }
+
+        function closeUserModal() {
+            document.getElementById('userModal').classList.remove('show');
+        }
+
+        // Show terms modal on link click
+        document.getElementById('showTerms').addEventListener('click', (e) => {
+            e.preventDefault();
+            showTermsModal();
+        });
+
+        // Close modals on outside click
+        window.addEventListener('click', (e) => {
+            const termsModal = document.getElementById('termsModal');
+            const userModal = document.getElementById('userModal');
+
+            if (e.target === termsModal) {
+                closeTermsModal();
+            }
+            if (e.target === userModal) {
+                closeUserModal();
+            }
+        });
+
+        // Close modals on escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeTermsModal();
+                closeUserModal();
+            }
+        });
+    </script>
+</body>
+
+</html>
